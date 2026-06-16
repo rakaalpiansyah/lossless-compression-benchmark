@@ -14,12 +14,12 @@ Ketiga algoritma ini bersifat **Lossless**, artinya tidak ada satupun piksel inf
 
 ## Fitur Unggulan Web App
 
-- 🖥️ **Tampilan Web Profesional**: Antarmuka modern yang dibangun di atas *Streamlit*, membuang kesan kaku program terminal/desktop.
-- 📈 **Grafik Analisis Trade-Off**: Dilengkapi dengan bagan *Scatter Plot* interaktif untuk menganalisis keseimbangan (*trade-off*) antara waktu komputasi vs besaran reduksi yang dihasilkan setiap algoritma.
-- 🗂️ **Tabel Data Komprehensif**: Menyajikan tabel pengurutan (*sortable*) seluruh metrik pengujian: *Ukuran Asli, Ukuran Hasil, Rasio Kompresi, Reduksi (%),* dan *Waktu Eksekusi (ms)*.
-- 🖼️ **Galeri Perbandingan Visual (4 Kolom)**: Menjejerkan gambar Original berdampingan persis dengan hasil kompresi (DEFLATE, BZip2, LZMA) untuk membuktikan secara kasat mata bahwa kompresi bersifat *Lossless*.
-- 💾 **Bulk Download (.zip)**: Memungkinkan pengguna mengunduh seluruh file hasil kompresi dalam satu klik (format `.zip`) untuk keperluan lampiran laporan atau inspeksi lokal.
-- 📂 **Input Folder Lokal**: Mendukung pembacaan gambar secara *bulk* menggunakan alamat Path folder lokal tanpa perlu mengunggah satu per satu. (Syarat tugas: *minimal 10 gambar*).
+- **Tampilan Web Profesional**: Antarmuka modern yang dibangun di atas *Streamlit*, membuang kesan kaku program terminal/desktop.
+- **Grafik Analisis Trade-Off**: Dilengkapi dengan bagan *Scatter Plot* interaktif untuk menganalisis keseimbangan (*trade-off*) antara waktu komputasi vs besaran reduksi yang dihasilkan setiap algoritma.
+- **Tabel Data Komprehensif**: Menyajikan tabel pengurutan (*sortable*) seluruh metrik pengujian: *Ukuran Asli, Ukuran Hasil, Rasio Kompresi, Reduksi (%),* dan *Waktu Eksekusi (ms)*.
+- **Galeri Perbandingan Visual (4 Kolom)**: Menjejerkan gambar Original berdampingan persis dengan hasil kompresi (DEFLATE, BZip2, LZMA) untuk membuktikan secara kasat mata bahwa kompresi bersifat *Lossless*.
+- **Bulk Download (.zip)**: Memungkinkan pengguna mengunduh seluruh file hasil kompresi dalam satu klik (format `.zip`) untuk keperluan lampiran laporan atau inspeksi lokal.
+- **Input Folder Lokal**: Mendukung pembacaan gambar secara *bulk* menggunakan alamat Path folder lokal tanpa perlu mengunggah satu per satu. (Syarat tugas: *minimal 10 gambar*).
 
 ## Cara Instalasi dan Menjalankan Program
 
