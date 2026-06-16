@@ -1,0 +1,2 @@
+"""JPEG compression comparison application."""
+
