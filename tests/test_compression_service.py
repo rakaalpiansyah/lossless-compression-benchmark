@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+import json
 import unittest
 import uuid
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -35,6 +37,31 @@ class CompressionServiceTest(unittest.TestCase):
             self.assertTrue(result.preview_path.exists())
             self.assertGreater(result.original_size, 0)
             self.assertGreater(result.compressed_size, 0)
+
+    def test_same_names_and_same_second_runs_preserve_all_outputs(self) -> None:
+        images = []
+        for index in range(10):
+            path = self.temp_root / str(index) / "data.png"
+            path.parent.mkdir()
+            Image.new("RGB", (4, 4), (index, 0, 0)).save(path)
+            images.append(path)
+
+        service = CompressionService(self.temp_root / "output")
+        with patch("src.compression_study.service.datetime") as clock:
+            clock.now.return_value.strftime.return_value = "20251201_120000"
+            first = service.compress_dataset(images)
+            self.assertEqual(len({r.compressed_path.name for r in first}), 30)
+            report = service.report_path
+            second = service.compress_dataset(images)
+
+        self.assertNotEqual(report, service.report_path)
+        self.assertNotEqual(first[0].compressed_path, second[0].compressed_path)
+        rows = json.loads(report.read_text(encoding="utf-8"))
+        self.assertEqual(len(rows), len(first))
+        for row, result in zip(rows, first):
+            self.assertEqual(row["compressed_path"], result.compressed_path.name)
+            self.assertEqual(row["compressed_size"], result.compressed_path.stat().st_size)
+            self.assertEqual(result.preview_path.read_bytes(), result.image_path.read_bytes())
 
     def test_validate_images_requires_minimum_ten_files(self) -> None:
         root = self.temp_root / "validation_case"
