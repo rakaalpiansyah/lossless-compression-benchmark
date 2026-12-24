@@ -1,9 +1,11 @@
 from __future__ import annotations
 
+import json
 import time
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable
+from uuid import uuid4
 
 from PIL import Image
 
@@ -18,8 +20,12 @@ class CompressionService:
         self.compressed_dir = self.output_dir / "compressed"
         self.preview_dir = self.output_dir / "previews"
 
+    @property
+    def report_path(self) -> Path:
+        return self.compressed_dir / "report.json"
+
     def start_new_run(self) -> None:
-        run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+        run_id = datetime.now().strftime("%Y%m%d_%H%M%S") + "_" + uuid4().hex
         self.compressed_dir = self.output_dir / "compressed" / run_id
         self.preview_dir = self.output_dir / "previews" / run_id
 
@@ -45,13 +51,27 @@ class CompressionService:
         valid_images = self.validate_images(image_paths)
         results: list[CompressionResult] = []
 
-        for image_path in valid_images:
+        for index, image_path in enumerate(valid_images, start=1):
             original_bytes = image_path.read_bytes()
             self._verify_image(image_path)
 
             for algorithm in ALGORITHMS:
-                results.append(self._compress_single(image_path, original_bytes, algorithm))
+                results.append(self._compress_single(image_path, original_bytes, algorithm, index))
 
+        report = [
+            {
+                "image": result.image_path.name,
+                "algorithm": result.algorithm_name,
+                "original_size": result.original_size,
+                "compressed_size": result.compressed_size,
+                "reduction_percent": result.reduction_percent,
+                "elapsed_ms": result.elapsed_ms,
+                "compressed_path": result.compressed_path.name,
+                "preview_path": result.preview_path.name,
+            }
+            for result in results
+        ]
+        self.report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
         return results
 
     def _compress_single(
@@ -59,8 +79,9 @@ class CompressionService:
         image_path: Path,
         original_bytes: bytes,
         algorithm: CompressionAlgorithm,
+        index: int,
     ) -> CompressionResult:
-        base_name = safe_filename(image_path.stem)
+        base_name = f"{index:04d}_{safe_filename(image_path.stem)}"
         algorithm_name = safe_filename(algorithm.name.lower())
         compressed_path = self.compressed_dir / f"{base_name}_{algorithm_name}{algorithm.file_suffix}"
         preview_path = self.preview_dir / f"{base_name}_{algorithm_name}_preview{image_path.suffix.lower()}"

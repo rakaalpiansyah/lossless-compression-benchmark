@@ -45,7 +45,7 @@ Pastikan Anda memiliki Python versi 3.9 ke atas yang telah terpasang di komputer
 ```text
 3method/
 |-- outputs/                     # Direktori penampung hasil dekompresi/kompresi sementara
-|   |-- compressed/              # File binary (.xz, .bz2, .zlib)
+|   |-- compressed/              # Folder per percobaan berisi file biner dan report.json
 |   |-- previews/                # File jpg hasil pemulihan dari file binary (Lossless preview)
 |   `-- uploads/                 # File cache untuk upload gambar
 |-- src/
